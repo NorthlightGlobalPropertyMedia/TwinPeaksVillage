@@ -2,6 +2,17 @@
   var btn=document.querySelector('.menu-btn'),nav=document.querySelector('.nav');
   if(btn){btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);});}
 
+  // inquiry form: a scenario handed over from the Own & Earn calculator (contact.html#oe=...) is placed in the message
+  var msg=document.getElementById('f-msg');
+  if(msg&&location.hash.indexOf('#oe=')===0){
+    try{
+      var t=decodeURIComponent(location.hash.slice(4)); msg.value=t;
+      var sel=document.getElementById('f-interest'), want=t.indexOf('37 Solar Spring')>-1?'37 Solar Spring Circle':'281 Solar Spring Circle';
+      Array.prototype.forEach.call(sel.options,function(o,i){ if(o.text===want) sel.selectedIndex=i; });
+      history.replaceState(null,'',location.pathname+location.search);
+    }catch(e){}
+  }
+
   // gallery filters
   document.querySelectorAll('[data-gallery]').forEach(function(g){
     var wrap=g.closest('.gal-wrap'), fs=wrap.querySelectorAll('.filters button');
